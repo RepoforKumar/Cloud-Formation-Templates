@@ -1,119 +1,212 @@
-# AWS CloudFormation Sample Templates
+# AWS CloudFormation Templates and Infrastructure Examples
 
-This repository contains sample CloudFormation templates that you can use
-to help you get started on new infrastructure projects. Keep in mind that these 
-templates are not meant to be production-ready "QuickStarts". You should 
-take the time to learn how they work, adapt them to your needs, and make sure
-that they meet your company's compliance standards.
+A browsable collection of AWS CloudFormation examples, infrastructure patterns, and deployment references. The repository is organized by AWS service and includes examples for networking, compute, containers, storage, databases, messaging, serverless, monitoring, and multi-account operations.
 
-Each template in this repository passes
-[CloudFormation Linter](https://github.com/aws-cloudformation/cfn-lint)
-(cfn-lint) checks, and also a basic set of
-[CloudFormation Guard](https://github.com/aws-cloudformation/cloudformation-guard)
- rules based on the CIS Top 20, with exceptions for some rules where it
-made sense to keep the sample focused on a single use case.
+> **Attribution and scope:** This repository is a fork of the official [AWS CloudFormation sample templates](https://github.com/aws-cloudformation/aws-cloudformation-templates). Most templates and examples originate from AWS and other upstream contributors. This repository is maintained as a learning and reference collection; it does not claim the upstream templates as original work, and it is not a single deployable application.
 
-## Discord
+## What you can explore
 
-Join us on Discord to discuss rain and all things CloudFormation! Connect and
-interact with CloudFormation developers and experts, find channels to discuss
-rain, the CloudFormation registry, StackSets, cfn-lint, Guard and more:
+- Author and validate infrastructure as code using CloudFormation YAML/JSON.
+- Parameterize templates and use mappings, conditions, outputs, and intrinsic functions.
+- Explore EC2, Auto Scaling, Elastic Load Balancing, VPC, ECS, EKS, S3, EFS, RDS, DynamoDB, SQS, SNS, Lambda, API Gateway, and other AWS services.
+- Review container deployment patterns for Amazon ECS on EC2 and Fargate.
+- Explore CloudFormation StackSets, macros, custom resources, and AWS CDK examples.
+- Use `cfn-lint` locally and GitHub Actions to catch template issues before deployment.
 
-[![Join our Discord](https://discordapp.com/api/guilds/981586120448020580/widget.png?style=banner3)](https://discord.gg/9zpd7TTRwq)
+## Repository navigation
 
-## Submitting Templates
+The collection contains hundreds of files. Start with these folders:
 
-Before you submit a template, we suggest that you follow these guidelines:
+| Folder | What it contains |
+|---|---|
+| [VPC](VPC/) | VPC and networking templates |
+| [EC2](EC2/) | EC2 instances, initialization, networking attachments, and related examples |
+| [AutoScaling](AutoScaling/) | Auto Scaling groups, rolling updates, scheduled scaling, and notifications |
+| [ElasticLoadBalancing](ElasticLoadBalancing/) | Load balancer and scaling examples |
+| [ECS](ECS/) | ECS clusters and services using EC2 or Fargate, with public/private network variants |
+| [EKS](EKS/) | EKS cluster template and Kubernetes manifest example |
+| [S3](S3/) | Bucket, access policy, replication, and static website examples |
+| [SQS](SQS/) / [SNS](SNS/) | Queue, dead-letter queue, topic, and notification examples |
+| [Lambda](Lambda/) / [APIGateway](APIGateway/) | Serverless functions and API Gateway integrations |
+| [RDS](RDS/) / [DynamoDB](DynamoDB/) | Relational and NoSQL database examples |
+| [CloudWatch](CloudWatch/) | Dashboards and monitoring examples |
+| [CloudFormation/StackSets](CloudFormation/StackSets/) | Multi-account and multi-region StackSets examples |
+| [CloudFormation/StackSets-CDK](CloudFormation/StackSets-CDK/) | AWS CDK project for StackSets with pipeline and monitoring stacks |
+| [CloudFormation/MacrosExamples](CloudFormation/MacrosExamples/) | CloudFormation macro examples |
+| [CloudFormation/CustomResources](CloudFormation/CustomResources/) | Lambda-backed custom resource examples |
+| [RainModules](RainModules/) | Modular templates for use with AWS CloudFormation Rain |
+| [Solutions](Solutions/) | Larger reference solutions and service integrations |
 
-- Fork the repository and create a fresh branch to work on your sample
-  ```
-  git remote add upstream git@github.com:aws-cloudformation/aws-cloudformation-templates.git
-  git fetch upstream
-  git checkout -b my-branch-name upstream/main
-  git push -u origin
-  ```
-- Write the template in YAML, with a `.yaml` suffix (not `.yml` or
-  `.template`). Our test scripts will auto-generate a JSON file based on the
-  YAML. YAML is the source of truth for all templates in this repository.
-- If your solution needs any other type of YAML file, like a K8s manifest 
-  or a build spec, give it a `.yml` extension. This will cause it to be skipped
-  by the test scripts.
-- Test your template. Can you successfully create a stack with it?  When you
-  delete a stack, is the stack (and all of its resources) successfully deleted?
-  Make sure users aren't left with stray resources or stacks that have deletion
-  errors.
-- In the Description section, add a brief description of your template. The
-  description should indicate what the template does and why it's useful. For
-  example:
-  ```
-  Description: "Create a LAMP stack using a single EC2 instance and
-  a local MySQL database for storage. This template demonstrates using the AWS
-  CloudFormation bootstrap scripts to install the packages and files necessary
-  to deploy the Apache web server, PHP, and MySQL when the instance is
-  launched."
-  ```
-- Format your template to make it human readable:
-  - Err on the side of human readability. If it makes your template easier to
-    read, do it.
-  - Use cfn-lint to lint your template and make sure it is valid.
-  - Consider using two-space indents to reduce line wrapping.
-- Review IAM resources. If you include IAM resources, follow the standard
-  security advice of granting least privilege (granting only the permissions
-  required to do a task).
-- Remove secrets/credentials from your template. You might hardcode credentials
-  or secrets in your template when you're testing. Don't forget to remove them
-  before submitting your template. You can use this tool to help you scrub
-  secrets:
-  [https://github.com/awslabs/git-secrets](https://github.com/awslabs/git-secrets).
-- Add your template to the correct folder so that others can discover it.
-- Run the `scripts/test-all.sh` script in the directory where you're working to 
-  make sure the template is valid.
-- If you write any lambda function code, put it in a separate file and run
-  `pylint` or `eslint` to make sure the code is valid.
+## Recommended starting points
 
-When your template is ready, submit a pull request. A member of the AWS
-organization will review your request and might suggest changes. 
+These are useful examples to inspect first. They are upstream sample templates, so review their parameters, permissions, resource types, and current AWS service requirements before deployment.
 
-## Additional Resources
+| Example | Path | Concepts |
+|---|---|---|
+| Secure S3 bucket pattern | [S3/compliant-bucket.yaml](S3/compliant-bucket.yaml) | Encryption, versioning, public access block, access logging, replication, and transport security |
+| SQS standard queue | [SQS/SQSStandardQueue.yaml](SQS/SQSStandardQueue.yaml) | Queue configuration, retention, encryption, and optional dead-letter queue |
+| ECS Fargate cluster | [ECS/FargateLaunchType/clusters/public-vpc.yaml](ECS/FargateLaunchType/clusters/public-vpc.yaml) | ECS cluster and Fargate-oriented networking |
+| ECS Fargate service | [ECS/FargateLaunchType/services/public-service.yaml](ECS/FargateLaunchType/services/public-service.yaml) | Service and load balancer pattern |
+| API Gateway + Lambda | [APIGateway/apigateway_lambda_integration.yaml](APIGateway/apigateway_lambda_integration.yaml) | REST API, request mapping, Lambda integration and IAM permissions |
+| Multi-AZ Auto Scaling | [AutoScaling/AutoScalingMultiAZWithNotifications.yaml](AutoScaling/AutoScalingMultiAZWithNotifications.yaml) | Load balancing, scaling policies, SNS notifications and EC2 |
+| StackSets with CDK | [CloudFormation/StackSets-CDK/README.md](CloudFormation/StackSets-CDK/README.md) | Multi-account/multi-region deployment and CI/CD architecture |
 
-### CloudFormation Linter (cfn-lint)
+Some templates are older examples and may reference legacy AMIs, runtimes, instance families, or resource properties. The EC2 SSH sample, for example, should not be deployed with a broad SSH CIDR. Treat every template as source material to review, not a guarantee of current best practice.
 
-The [CloudFormation Linter](https://github.com/aws-cloudformation/cfn-lint) is
-an indispensable tool for developing your templates. It should be a part of
-every developer's workflow, and incorporated into your CI/CD pipelines.
+## Prerequisites
 
-Install cfn-lint with pip:
+For local inspection and linting:
 
-```sh
-pip install cfn-lint
+- Git
+- Python 3.10 or newer
+- AWS CloudFormation Linter (`cfn-lint`)
+
+For deployment:
+
+- An AWS account and an appropriately permissioned IAM identity.
+- AWS CLI v2 configured with a profile or another approved credential provider.
+- The permissions required by the specific template and its resources.
+- Existing VPCs, subnets, key pairs, certificates, IAM roles, or other prerequisites where the template parameters require them.
+
+Avoid using the AWS root user or long-lived access keys. Use least-privilege roles and follow your organization's change approval process.
+
+## Clone the repository
+
+```bash
+git clone https://github.com/RepoforKumar/Cloud-Formation-Templates.git
+cd Cloud-Formation-Templates
 ```
 
-### CLoudFormation Rain
+## Validate a template locally
 
-[Rain](https://github.com/aws-cloudformation/rain) is a command line interface
-(CLI) for CloudFormation that greatly improves the experience for authoring and
-deploying templates. It has many features, such as creating starter templates
-for various use cases, interactive deployments, modules, and more.
+Create and activate a Python virtual environment (recommended):
 
-Rain can be installed with Brew:
-
-```sh
-brew install rain
+```bash
+python -m venv .venv
 ```
 
-or if you are a Go user, you can install it like this:
+Windows PowerShell:
 
-```sh
-go install github.com/aws-cloudformation/rain/cmd/rain@latest
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install cfn-lint
 ```
 
+Linux/macOS:
 
-In the *AWS CloudFormation User Guide*, you can view more information about the
-following topics:
+```bash
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install cfn-lint
+```
 
-- Learn how to use templates to create AWS CloudFormation stacks using the
-  [AWS Management Console](http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html)
-  or
-  [AWS Command Line Interface (AWS CLI)](http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-cli-creating-stack.html).
-- To view all the supported AWS resources and their properties, see the
-  [Template Reference](http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-reference.html).
+Lint an individual template:
+
+```bash
+cfn-lint S3/compliant-bucket.yaml
+cfn-lint SQS/SQSStandardQueue.yaml
+cfn-lint APIGateway/apigateway_lambda_integration.yaml
+```
+
+Validate a template with the AWS CLI (this checks CloudFormation template structure; it does not create resources):
+
+```bash
+aws cloudformation validate-template \
+  --template-body file://SQS/SQSStandardQueue.yaml \
+  --region ap-south-1
+```
+
+Some templates use transforms, macros, nested stacks, packaged assets, or external resources. Local linting and `validate-template` do not prove that a complete deployment will succeed.
+
+## Deploy a template (optional)
+
+**Only deploy after reviewing the entire template and understanding the resources, permissions, network exposure, and cost.** Use a non-production account or sandbox.
+
+Example using the SQS sample:
+
+```bash
+aws cloudformation deploy \
+  --template-file SQS/SQSStandardQueue.yaml \
+  --stack-name cfn-sqs-learning-demo \
+  --capabilities CAPABILITY_IAM \
+  --region ap-south-1
+```
+
+This command is illustrative. If the template requires parameters, pass them using `--parameter-overrides`. If it creates named IAM resources, review whether `CAPABILITY_NAMED_IAM` is required. Do not add capabilities blindly.
+
+Inspect stack status and outputs:
+
+```bash
+aws cloudformation describe-stacks \
+  --stack-name cfn-sqs-learning-demo \
+  --region ap-south-1
+```
+
+Delete the stack when finished:
+
+```bash
+aws cloudformation delete-stack \
+  --stack-name cfn-sqs-learning-demo \
+  --region ap-south-1
+
+aws cloudformation wait stack-delete-complete \
+  --stack-name cfn-sqs-learning-demo \
+  --region ap-south-1
+```
+
+Check the AWS console for resources that may not be removed automatically, retained resources, or resources created outside the stack. AWS charges may continue until all billable resources are removed.
+
+## GitHub Actions validation
+
+The repository includes a lightweight workflow that installs `cfn-lint` and lints a small set of representative templates when relevant files change.
+
+- It runs on GitHub-hosted runners.
+- It does not need AWS credentials.
+- It does not create, update, or delete AWS resources.
+- It is a focused sample check, not a full validation of all templates in this large upstream collection.
+
+See [GitHub Actions](.github/workflows/) for workflow details and run history.
+
+## Security and cost checklist
+
+Before deploying any template:
+
+1. Read the full template and all linked nested templates or scripts.
+2. Check every IAM policy for least privilege.
+3. Review security group ingress/egress, public IP assignment, subnet routing, and load balancer exposure.
+4. Replace broad SSH access with a trusted CIDR or use Systems Manager Session Manager where appropriate.
+5. Review AMI IDs, SSM parameter paths, operating system versions, Lambda runtimes, and container image tags for current support.
+6. Avoid hard-coded secrets. Use Secrets Manager, Systems Manager Parameter Store, or another approved secrets solution.
+7. Review encryption, logging, backup, deletion policies, and data retention.
+8. Estimate costs for EC2, NAT gateways, load balancers, EBS, RDS, EKS, and other billable services.
+9. Test stack creation, updates, rollback, and deletion in a sandbox before considering production use.
+
+## Troubleshooting
+
+| Problem | What to check |
+|---|---|
+| Template validation fails | Run `cfn-lint`; inspect line numbers and resource property types. |
+| Stack creation fails | Review CloudFormation stack events; the first failed resource often explains the root cause. |
+| Access denied | Check the caller identity and ensure its role allows the required CloudFormation and service API actions. |
+| Parameter validation error | Confirm parameter type, allowed values, ARN format, Region, and referenced resource IDs. |
+| Resource already exists | Check globally unique names and existing resources in the account/Region. |
+| Stack deletion is blocked | Review deletion policies, retained resources, dependencies, and service-specific cleanup requirements. |
+
+## Contributing and upstream updates
+
+This repository follows the structure and conventions of the upstream AWS sample collection. For original template history, ownership, contribution guidance, and the latest official examples, see:
+
+- [AWS CloudFormation sample templates](https://github.com/aws-cloudformation/aws-cloudformation-templates)
+- [AWS CloudFormation documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html)
+- [CloudFormation Linter (cfn-lint)](https://github.com/aws-cloudformation/cfn-lint)
+- [CloudFormation Guard](https://github.com/aws-cloudformation/cloudformation-guard)
+- [AWS CloudFormation Rain](https://github.com/aws-cloudformation/rain)
+
+## License and notices
+
+The upstream project is licensed under Apache-2.0. This fork retains the upstream [LICENSE.txt](LICENSE.txt) and [NOTICE.txt](NOTICE.txt) files and other applicable per-directory license notices. Refer to those files and the relevant upstream project for attribution and license details.
+
+---
+
+Maintained as an AWS infrastructure-as-code learning and reference repository. Examples are not certified production architectures, and deployment success has not been asserted for every template in this collection.
